@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caroling Record</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1> Maritos Carolers Record</h1>
+<div class="sub">Maritos Official Caroling Records</div>
+<div class="tabs"><button id="t1" class="on">Record</button><button id="t2">Mga Records</button></div>
+
+<div class="view" id="v1">
+<div class="card">
+<h2>Mga Miyembro</h2>
+<div class="row"><input id="mname" placeholder="Pangalan" maxlength="30"><button id="madd">+ Dagdag</button></div>
+<div class="chips" id="members"></div>
+</div>
+
+<div class="card">
+<h2>Bagong Caroling Record</h2>
+<div class="row">
+<input type="date" id="rdate">
+<input type="number" id="ramt" placeholder="Nakarolinan (₱)" min="0" step="0.01">
+</div>
+<div class="dim">Who is present?
+<button id="allp" type="button">Lahat</button>
+<button id="nonep" type="button">Wala</button></div>
+<div class="att" id="att"></div>
+<div class="mode">
+<label><input type="radio" name="mode" value="aside" checked> Set aside muna</label>
+<label><input type="radio" name="mode" value="withdraw"> Withdraw na agad</label>
+</div>
+<div id="preview" class="dim" style="margin-bottom:8px"></div>
+<button class="pri" id="save">I-save ang Record</button>
+</div>
+
+<div class="card">
+<h2>Naka-set aside (hindi pa withdrawn)</h2>
+<div class="scroll" id="bal"></div>
+</div>
+
+<div class="card">
+<h2>Pending na mga araw</h2>
+<div class="scroll" id="pending"></div>
+<div class="row" style="margin-top:10px"><button class="pri" id="wd">Withdraw ang napili</button><span class="dim" id="wdinfo"></span></div>
+</div>
+
+</div>
+<div class="view" id="v2" hidden>
+<div class="card">
+<h2>Attendance at Halaga kada Araw</h2>
+<div class="scroll" id="grid"></div>
+</div>
+
+<div class="card">
+<h2>Ledger ng miyembro</h2>
+<div class="row"><select id="lsel"></select></div>
+<div class="scroll" id="ledger"></div>
+</div>
+
+<div class="card">
+<h2>Lahat ng Records</h2>
+<div class="scroll" id="all"></div>
+</div>
+
+<div class="card">
+<h2>Mga Withdrawal</h2>
+<div id="wlog"></div>
+</div>
+
+<div class="card">
+<h2>Backup</h2>
+<div class="row"><button id="exp">I-download ang backup</button><label class="dim">I-load: <input type="file" id="imp" accept=".json"></label></div>
+<div class="dim">Naka-save ang data sa browser na ito lang. Mag-backup paminsan-minsan.</div>
+
+<button id="csv">I-download bilang Excel (CSV)</button>
+<button id="print">I-print</button>
+</div>
+</div>
+</div>
+<center><button id="reset" class="x">I-reset ang records</button></center>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
