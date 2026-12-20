@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fil">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,80 +11,124 @@
 <div class="wrap">
 <h1> Maritos Carolers Record</h1>
 <div class="sub">Maritos Official Caroling Records</div>
-<div class="tabs"><button id="t1" class="on">Record</button><button id="t2">Mga Records</button></div>
+<div class="tabs"><button id="t1" class="on">Record</button><button id="t3">Effort / Fund</button><button id="t2">Records</button></div>
 
 <div class="view" id="v1">
 <div class="card">
-<h2>Mga Miyembro</h2>
-<div class="row"><input id="mname" placeholder="Pangalan" maxlength="30"><button id="madd">+ Dagdag</button></div>
+<h2>Members</h2>
+<div class="row"><input id="mname" placeholder="Name" maxlength="30"><button id="madd">+ Add</button></div>
 <div class="chips" id="members"></div>
 </div>
 
 <div class="card">
-<h2>Bagong Caroling Record</h2>
+<h2>New Caroling Record</h2>
 <div class="row">
 <input type="date" id="rdate">
-<input type="number" id="ramt" placeholder="Nakarolinan (₱)" min="0" step="0.01">
+<input type="number" id="ramt" placeholder="Amount collected (₱)" min="0" step="0.01">
 </div>
 <div class="dim">Who is present?
-<button id="allp" type="button">Lahat</button>
-<button id="nonep" type="button">Wala</button></div>
+<button id="allp" type="button">All</button>
+<button id="nonep" type="button">None</button></div>
 <div class="att" id="att"></div>
 <div class="mode">
-<label><input type="radio" name="mode" value="aside" checked> Set aside muna</label>
-<label><input type="radio" name="mode" value="withdraw"> Withdraw na agad</label>
+<label><input type="radio" name="mode" value="aside" checked> Keep for now</label>
+<label><input type="radio" name="mode" value="withdraw"> Withdraw now (everyone present)</label>
 </div>
 <div id="preview" class="dim" style="margin-bottom:8px"></div>
-<button class="pri" id="save">I-save ang Record</button>
+<button class="pri" id="save">Save Record</button>
 </div>
 
 <div class="card">
-<h2>Naka-set aside (hindi pa withdrawn)</h2>
-<div class="scroll" id="bal"></div>
+<h2>Overall (remaining per member)</h2>
+<div id="bal"></div>
 </div>
 
 <div class="card">
-<h2>Pending na mga araw</h2>
-<div class="scroll" id="pending"></div>
-<div class="row" style="margin-top:10px"><button class="pri" id="wd">Withdraw ang napili</button><span class="dim" id="wdinfo"></span></div>
+<h2>Member Withdrawal</h2>
+<div class="row"><select id="wsel"></select></div>
+<div class="scroll" id="wlist"></div>
+<div class="row" style="margin-top:10px"><button class="pri" id="wd">Withdraw and create receipt</button><span class="dim" id="wdinfo"></span></div>
+</div>
 </div>
 
+<div class="view" id="v3" hidden>
+<div class="card">
+<h2>Effort Adjustment</h2>
+<div class="dim" style="margin-bottom:8px">Move part of other members' share to the member who put in more effort.</div>
+<div class="row"><select id="eto"></select><input type="number" id="eamt" placeholder="Amount (₱)" min="0" step="0.01"></div>
+<div class="dim">Take it from:
+<button id="efall" type="button">All</button>
+<button id="efnone" type="button">None</button></div>
+<div class="att" id="efrom"></div>
+<div class="row"><input id="enote" placeholder="Reason (optional)" maxlength="60" style="flex:1"><button class="pri" id="eadd">Apply</button></div>
 </div>
+
+<div class="card">
+<h2>Group Fund Deduction</h2>
+<div class="dim" style="margin-bottom:8px">Collect money from everyone for a group purchase, such as an instrument.</div>
+<div class="row"><select id="lmeth">
+<option value="own">Percent of each person's own earnings</option>
+<option value="equal">Equal amount (percent of complete-attendance earnings)</option>
+</select></div>
+<div class="row">
+<input type="number" id="lpct" placeholder="Percent (%)" min="0" max="100" step="0.01">
+<input type="number" id="ltarget" placeholder="Or target total (₱)" min="0" step="0.01">
+<input id="lpur" placeholder="Purpose (e.g. instrument)" maxlength="60" style="flex:1">
+</div>
+<div id="lprev" class="scroll" style="margin-bottom:8px"></div>
+<button class="pri" id="ladd">Apply deduction</button>
+</div>
+
+<div class="card">
+<h2>Group Fund</h2>
+<div class="big" id="fundamt"></div>
+<div id="goalbox"></div>
+<div class="row" style="margin-top:8px"><input id="gname" placeholder="Goal (e.g. drum set)" maxlength="40" style="flex:1"><input type="number" id="gamt" placeholder="Goal amount (₱)" min="0" step="0.01"><button id="gadd">Set goal</button></div>
+<div class="row"><input type="number" id="samt" placeholder="Amount spent (₱)" min="0" step="0.01"><input id="snote" placeholder="What was bought" maxlength="60" style="flex:1"><button id="sadd">Record expense</button></div>
+</div>
+</div>
+
 <div class="view" id="v2" hidden>
 <div class="card">
-<h2>Attendance at Halaga kada Araw</h2>
-<div class="scroll" id="grid"></div>
+<h2>Overall (remaining per member)</h2>
+<div id="bal2"></div>
 </div>
 
 <div class="card">
-<h2>Ledger ng miyembro</h2>
+<h2>Raw Attendance and Amounts per Day</h2>
+<div class="scroll" id="grid"></div>
+<div class="dim" style="margin-top:6px">"W" means that day's share has already been withdrawn.</div>
+</div>
+
+<div class="card">
+<h2>Member Ledger</h2>
 <div class="row"><select id="lsel"></select></div>
 <div class="scroll" id="ledger"></div>
 </div>
 
 <div class="card">
-<h2>Lahat ng Records</h2>
+<h2>All Records</h2>
 <div class="scroll" id="all"></div>
 </div>
 
 <div class="card">
-<h2>Mga Withdrawal</h2>
-<div id="wlog"></div>
+<h2>Activity Timeline (withdrawals, effort, deductions)</h2>
+<div id="evlog"></div>
 </div>
 
 <div class="card">
 <h2>Backup</h2>
-<div class="row"><button id="exp">I-download ang backup</button><label class="dim">I-load: <input type="file" id="imp" accept=".json"></label></div>
-<div class="dim">Naka-save ang data sa browser na ito lang. Mag-backup paminsan-minsan.</div>
-
-<button id="csv">I-download bilang Excel (CSV)</button>
-<button id="print">I-print</button>
+<div class="row"><button id="exp">Download backup</button><label class="dim">Load: <input type="file" id="imp" accept=".json"></label></div>
+<div class="dim" id="bnote"></div>
+<div class="dim small">Data is saved in this browser only. Back up regularly.</div>
+<div class="row" style="margin-top:8px"><button id="csv">Download as Excel (CSV)</button>
+<button id="print">Print</button></div>
 </div>
 </div>
 </div>
-<center><button id="reset" class="x">I-reset ang records</button></center>
+<center><button id="reset" class="x">Reset records</button></center>
 
-
+<div id="receipt" hidden><div class="rbox"><div id="rbody"></div><div class="row noprint" style="margin-top:12px"><button class="pri" id="rprint">Print receipt</button><button id="rclose">Close</button></div></div></div>
 
 <script src="script.js"></script>
 </body>

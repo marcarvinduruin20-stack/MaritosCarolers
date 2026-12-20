@@ -49,9 +49,26 @@ td.n,th.n{text-align:right}
     padding: 20px;
 }
 
+.void{opacity:.55;text-decoration:line-through}
+.void .tag{text-decoration:none}
+.w{color:var(--dim);font-size:11px}
+#receipt{position:fixed;inset:0;background:rgba(20,40,70,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;overflow:auto}
+#receipt[hidden]{display:none}
+.rbox{background:#fff;border-radius:12px;padding:20px;max-width:420px;width:100%}
+.rbox table{min-width:0}
+.rbox h2{font-size:18px;color:var(--acc);margin:0}
+
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.warnbox{color:var(--warn)}
+.small{font-size:12px}
+
 @media print{
 .tabs,.owner,button,input,select{display:none}
 body{background:#fff}
 .card{box-shadow:none}
 .view[hidden]{display:block}
+body.rp .wrap,body.rp center{display:none}
+body.rp #receipt{position:static;background:none;display:block;padding:0}
+body.rp .rbox{max-width:none;padding:0}
 }
